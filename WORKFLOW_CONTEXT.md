@@ -1,25 +1,25 @@
 # Workflow Context
 
-> **Document status:** Draft for review  
-> **Version:** 0.1  
+> **Document status:** Active working context  
+> **Version:** 0.2  
 > **Last updated:** 2027-01-01  
-> **Purpose:** Preserve the current state and design intent so work can continue across separate conversations and AI models.
+> **Purpose:** Preserve the current system state and design intent across separate conversations and AI models.
 
 ## 1. How to use this document
 
-At the beginning of a new work session, read this file and [DECISIONS.md](./DECISIONS.md) before proposing changes.
+At the beginning of a new work session, read this file, [WORKFLOW_MODEL.md](./WORKFLOW_MODEL.md), and [DECISIONS.md](./DECISIONS.md) before proposing changes.
 
 At the end of a work session:
 1. Update the current status and next action.
-2. Record newly accepted decisions in `DECISIONS.md`.
-3. Keep proposals, accepted decisions, rejected options, and unresolved questions separate.
-4. Do not rewrite history to make an earlier decision appear different.
+2. Append newly accepted decisions to `DECISIONS.md`.
+3. Keep approved decisions, proposals, rejected options, and unresolved questions separate.
+4. Do not rewrite decision history to make an earlier decision appear different.
 
-This document is a compact current-state snapshot, not a transcript of every conversation.
+This is a current-state snapshot, not a transcript of every conversation.
 
 ## 2. Overall purpose
 
-Build a personal, AI-assisted system for developing and operating small independent products. The system should reduce repetitive project-management work, preserve project state between sessions, and allow suitable tasks to be delegated to agents with explicit role and permission boundaries.
+Build a personal, AI-assisted system for developing and operating small independent products. The system should reduce repetitive project-management work, preserve state between sessions, and delegate suitable tasks to agents with explicit role and permission boundaries.
 
 The user retains authority over product scope, important architecture, quality, security, release, and financial decisions.
 
@@ -27,20 +27,19 @@ The initial activity is an independent hobby with possible income potential. It 
 
 ## 3. Product and technology direction
 
-The handoff document records the following strategic direction:
-
+The project baseline is:
 - First priority: niche Mini Web Apps / professional tools, with the possibility of evolving into Micro-SaaS when real demand is demonstrated.
-- Other areas to consider: developer tools, browser extensions, desktop utilities, engineering utilities, mobile apps, and games.
+- Other areas remain possible: developer tools, browser extensions, desktop utilities, engineering utilities, mobile apps, and games.
 - Prefer small, finishable products that can be built and released independently.
-- Start with simple web technologies where sufficient: HTML, CSS, JavaScript, and Vite. Add frameworks, backend services, databases, game engines, PWA, or Capacitor only when a product needs them.
-- GitHub is the intended center for source code, issues, project tracking, documentation, and automation.
+- Start with HTML, CSS, JavaScript, and Vite where sufficient. Add frameworks, backend services, databases, game engines, PWA, or Capacitor only when needed.
+- GitHub is the central platform for source code, operational task tracking, documentation, and automation when useful.
 
-These are recorded project baselines from the handoff. They are not quantitative claims about which product category is most profitable.
+These are project baselines, not quantitative claims about which product category is most profitable.
 
 ### Important constraints
 
 - Do not use company-owned source code, PDKs, netlists, design data, or confidential documents in personal projects or AI-agent context.
-- Do not describe educational EDA-inspired utilities as production-accurate EDA tools unless they have been properly validated.
+- Do not describe educational EDA-inspired utilities as production-accurate EDA tools unless properly validated.
 - Prefer least privilege, explicit scopes, reviewable changes, and controlled spending.
 - Do not add agents, frameworks, or automation without a practical need.
 
@@ -48,7 +47,7 @@ These are recorded project baselines from the handoff. They are not quantitative
 
 ### 4.1 Task lifecycle — approved
 
-The user explicitly approved this first task workflow:
+The user explicitly approved this first task lifecycle:
 
 | Status | Meaning |
 |---|---|
@@ -57,61 +56,84 @@ The user explicitly approved this first task workflow:
 | In Progress | Work is being carried out |
 | Review / Testing | The result is checked against its acceptance criteria |
 | Done | The acceptance criteria have been checked and met |
-| Blocked | Exceptional status for work that cannot continue because of a blocker or dependency |
+| Blocked | Exceptional state for work that cannot continue because of a blocker or dependency |
 
 Blocked is an exception state, not another normal completion stage.
 
-Operational rule: when a work session on a task ends, record its current status, work completed, remaining problems or blockers, and a concrete Next Action.
-
-A task is not Done merely because its implementation agent reports completion. It must be checked against its acceptance criteria.
+At the end of a work session on a task, record its current status, completed work, remaining issues or blockers, and a concrete Next Action. A task is not Done merely because an implementation agent reports completion; it must be checked against its acceptance criteria.
 
 ### 4.2 Task template — proposed, not approved
 
 The proposed minimum GitHub Issue structure is:
-
 - Objective
 - Scope
 - Acceptance Criteria
 - Dependencies
 - Next Action
 
-Task ID is supplied by GitHub. Status belongs in GitHub Projects rather than being duplicated in the Issue description. Owner / Agent can be managed through GitHub assignment or project fields.
+GitHub supplies the Issue ID. Status belongs in GitHub Projects rather than being duplicated in the Issue description. Owner / Agent can be managed through GitHub assignment or project fields.
 
-The user has not explicitly approved this template yet. Do not treat it as final.
+The user has not explicitly approved this template. Do not treat it as final.
 
-### 4.3 Project-management platform
+### 4.3 Overall workflow model — approved direction
 
-GitHub is the selected central platform in the project handoff.
+The user approved a combined, adapted approach:
+- **GTD-inspired Intake:** capture incoming ideas and work, then clarify and classify them.
+- **Shape Up-inspired Selection & Shaping:** analyze the problem, intended outcome, scope, effort appetite, assumptions, and risks before committing to implementation.
+- **Kanban Execution:** make work visible, manage its flow, and avoid excessive parallel work.
+- **Human-driven decision making:** AI analyzes and recommends; the user makes the final decision about what to select and start.
+
+This is a tailored combination of selected practices, not an implementation of any one framework in full. In particular, do not impose Scrum ceremonies or Shape Up's original six-week cycle.
+
+### 4.4 Initiative and Task — separate conceptual levels
+
+Manage two distinct levels:
+- **Initiative:** a product idea, problem, opportunity, or larger outcome that needs evaluation and shaping. Example: build a mini web app for a defined user problem.
+- **Task:** a concrete, executable unit of work that can be assigned, implemented, and checked. Example: implement a specific input-validation function.
+
+An Initiative may produce multiple Tasks after it is selected and shaped. Do not automatically turn every new idea into a set of implementation Issues.
+
+The approved task lifecycle applies to executable Tasks. Initiative states, GitHub representation, and the exact relationship between Initiatives and Tasks have not yet been designed.
+
+Use the term **Initiative** for the planning entity to avoid confusion with the GitHub Projects product feature.
+
+### 4.5 Initial selection and flow controls
+
+The initial operating direction is:
+- Priority remains simple: High / Medium / Low.
+- Priority informs selection but does not automatically start work.
+- The AI analyzes the backlog and recommends a next Initiative or Task; the user decides.
+- Trial a WIP limit of one main active Task at a time, then review it through actual use.
+- Do not introduce RICE scoring until there is sufficiently credible product or user data to make its inputs meaningful.
+- Do not introduce sprints or a fixed Shape Up cycle at this stage.
+
+Definitions and exact decision criteria for each priority level still need to be designed.
+
+## 5. Platform and operational source of truth
+
+GitHub is the selected central platform.
 
 Intended responsibilities:
-- Repository: source code and durable project documentation.
-- GitHub Issues: task descriptions, scope, acceptance criteria, dependencies, and next action.
-- GitHub Projects: task status and project-level views.
+- Repository: source code and durable system documentation.
+- GitHub Issues: executable Task descriptions and acceptance criteria.
+- GitHub Projects: operational status and useful task / initiative views, once configured.
 - GitHub Actions: CI and automation when needed.
 
-The detailed Projects configuration, fields, views, labels, and backlog prioritization rules have not yet been designed.
+The exact Projects fields, views, labels, Initiative representation, and links between Initiative and Task are not yet configured or approved.
 
-## 5. Documentation and continuity approach
+## 6. Documentation and continuity
 
-The current proposal is to use two primary documents:
+Use these repository documents:
+- `WORKFLOW_CONTEXT.md`: current system state, accepted workflow, open questions, and next action.
+- `WORKFLOW_MODEL.md`: the current conceptual workflow and operating rules.
+- `DECISIONS.md`: append-only history of decisions and their rationale.
+- `README.md`: repository entry point.
 
-- `WORKFLOW_CONTEXT.md`: current state, accepted workflow, open questions, and next action.
-- `DECISIONS.md`: append-only history of design decisions and their rationale.
+At the start of a new session, read the context, model, and decision log. At the end, update the current state and append accepted decisions. Do not rely on chat history as the only record of an important decision.
 
-The repository README serves as a short entry point.
+## 7. Agent architecture direction
 
-The intended source-of-truth rule is:
-- Use GitHub Issues / Projects for operational task state once configured.
-- Use `WORKFLOW_CONTEXT.md` for the current overall system state.
-- Use `DECISIONS.md` for the history and rationale of decisions.
-- Do not rely on chat history as the only place where an important decision exists.
-
-This document structure and update procedure are included as a proposal in this initial change. They become the adopted repository convention after the user reviews and accepts the change.
-
-## 6. Agent architecture direction
-
-The handoff identifies these eventual roles:
-
+The eventual roles identified in the project handoff are:
 - Project Manager
 - Research / Product
 - Developer
@@ -120,49 +142,56 @@ The handoff identifies these eventual roles:
 - Communication / Marketing
 - Independent Risk & Security Agent (IRSA)
 
-Do not implement all roles at once. The initial operational set proposed in the handoff is Project Manager, Developer, and QA. The detailed orchestration design remains open.
+Do not implement all roles at once. The initial operational set proposed in the handoff is Project Manager, Developer, and QA. Detailed orchestration remains open.
 
 ### IRSA principles recorded in the handoff
 
 IRSA is intended to be independent of operational agents. It assesses proposed actions but does not execute them or modify source code. A separate policy-enforcement component applies deterministic rules; higher-risk actions require human approval. Operational agents must not have an alternate direct path that bypasses the Action Gateway.
 
-The Action Gateway, risk schema, policy rules, authentication, approval interface, execution service, and audit-log implementation have not yet been designed.
+The Action Gateway, risk schema, policy rules, authentication, approval interface, execution service, and audit-log implementation have not yet been designed. These principles are an architectural direction, not an implemented or validated security guarantee.
 
-## 7. Current status snapshot
+## 8. Current status snapshot
 
 | Area | Status | Notes |
 |---|---|---|
-| Task lifecycle v1.0 | Approved | User explicitly agreed to the six statuses and their basic meanings |
-| Task template v1.0 | Proposed | Structure drafted; not explicitly approved |
-| Documentation & continuity files | Draft for review | This PR introduces the initial structure |
-| Backlog management in GitHub Projects | Not started | Next workflow-design topic after continuity conventions are accepted |
+| Task lifecycle v1.0 | Approved | Six statuses and operating rule |
+| Task template v1.0 | Proposed | Five-part structure; not explicitly approved |
+| Human-driven next-task selection | Approved | AI recommends; user decides |
+| GTD / Shape Up / Kanban combined workflow | Approved direction | Adapted combination, not full framework implementations |
+| Initiative / Task separation | Approved concept | GitHub data model and linking remain open |
+| Priority High / Medium / Low | Approved initial direction | Definitions and criteria remain to be designed |
+| WIP limit of one main active Task | Trial direction | Review after practical use |
+| GitHub Projects configuration | Not started | Fields, views, relationships, and automation remain open |
 | Agent orchestration | Not started | Do not select a framework yet |
-| Independent Risk & Security implementation | Not started | Preserve the principles above; implementation remains open |
+| IRSA implementation | Not started | Preserve baseline principles; implementation remains open |
 | First product | Not decided | No specific product selected |
 
-## 8. Open questions
+## 9. Open questions
 
-Do not silently decide these items:
+1. Final approval or revision of the proposed Task Template.
+2. How to represent an Initiative in GitHub (Issue, Project, or another lightweight record).
+3. How to link Initiatives to Tasks and display their progress.
+4. Which Initiative states and shaping fields are necessary.
+5. GitHub Projects fields, views, labels, and prioritization rules.
+6. Practical dependency and Blocked-task representation.
+7. Exact criteria for High / Medium / Low priority.
+8. Whether the one-active-Task WIP limit is useful in practice.
+9. AI provider / model and agent orchestration approach.
+10. Action Gateway API, authentication, schema, policy rules, and human approval.
+11. Communication integrations, backend, database, payment provider, and production hosting.
+12. Actual budget and first product.
 
-1. Final approval and detailed rules for the Task Template.
-2. GitHub Projects fields, views, labels, and backlog-prioritization method.
-3. How dependencies and blocked tasks should be represented in practice.
-4. How to define and select the next task.
-5. AI provider / model and agent orchestration approach.
-6. Action Gateway API, authentication, and action schema.
-7. Policy Engine rules and R0–R3 thresholds.
-8. Human-approval interface and audit-log implementation.
-9. Communication integrations, backend, database, payment provider, and production hosting.
-10. Actual budget and first product.
+## 10. Next action
 
-## 9. Next action
+**Immediate next action:** Design the minimum GitHub data model for Initiative and Task: decide how each is represented, how they are linked, and which views are needed to support Intake, Selection / Shaping, and Kanban Execution.
 
-**Immediate next action:** Review this documentation structure and the proposed Task Template. Once the continuity convention is accepted, continue with the next workflow-design topic: GitHub Projects backlog management.
+Do not configure extensive automation before this data model and the operating rules are clear.
 
-Before making any substantive workflow change, inspect the relevant rationale in `DECISIONS.md` and identify which existing goals or constraints the change could affect.
+Before any substantive workflow change, inspect the rationale in `DECISIONS.md` and identify which existing goals or constraints it could affect.
 
-## 10. Update log
+## 11. Update log
 
 | Date | Change |
 |---|---|
-| 2027-01-01 | Initial context snapshot created from the project handoff and decisions made in the current conversation. |
+| 2027-01-01 | Initial context snapshot created from the project handoff and earlier decisions. |
+| 2027-01-01 | Added the approved GTD-inspired Intake, Shape Up-inspired Selection / Shaping, Kanban Execution, Human-driven decision model, and Initiative / Task separation. |
