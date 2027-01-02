@@ -7,17 +7,21 @@
 
 ## 1. How to use this document
 
-At the beginning of a new work session, read this file, [WORKFLOW_MODEL.md](./WORKFLOW_MODEL.md), and [DECISIONS.md](./DECISIONS.md) before proposing changes.
+At the beginning of a new work session:
+1. Inspect the latest commit on `main` and the current repository state.
+2. Read this file and the complete `DECISIONS.md`.
+3. Inspect the relevant decision records before proposing a material change.
+4. If repository access is unavailable, do not infer current state from chat history or memory. Ask for repository access or the latest files.
 
 At the end of a work session:
-1. Update the current status and next action.
-2. Append newly accepted decisions to `DECISIONS.md`.
-3. Keep approved decisions, proposals, rejected options, and unresolved questions separate.
-4. Do not rewrite decision history to make an earlier decision appear different.
+1. Update the current status and operational checkpoint.
+2. Ensure approved decisions and material state changes are recorded in the repository.
+3. Keep approved decisions, proposals, rejected options, recorded baselines, and unresolved questions distinct.
+4. Preserve decision history; do not rewrite a locked decision record.
 
 This is a current-state snapshot, not a transcript of every conversation.
 
-## 2. Overall purpose
+## 2. Goal
 
 Build a personal, AI-assisted system for developing and operating small independent products. The system should reduce repetitive project-management work, preserve state between sessions, and delegate suitable tasks to agents with explicit role and permission boundaries.
 
@@ -36,7 +40,9 @@ The project baseline is:
 
 These are project baselines, not quantitative claims about which product category is most profitable.
 
-### Important constraints
+### Inherited baseline constraints — confirmation required
+
+The following constraints were carried forward from the project handoff. They are recorded baselines, not automatically approved decisions. Confirm them before treating them as enforceable project rules:
 
 - Do not use company-owned source code, PDKs, netlists, design data, or confidential documents in personal projects or AI-agent context.
 - Do not describe educational EDA-inspired utilities as production-accurate EDA tools unless properly validated.
@@ -60,20 +66,24 @@ The user explicitly approved this first task lifecycle:
 
 Blocked is an exception state, not another normal completion stage.
 
-At the end of a work session on a task, record its current status, completed work, remaining issues or blockers, and a concrete Next Action. A task is not Done merely because an implementation agent reports completion; it must be checked against its acceptance criteria.
+At the end of a work session on a task, update its Projects Status and add a comment with:
+```text
+Done: ...
+Remaining/Blockers: ...
+Next: <one concrete next action>
+```
+A task is not Done merely because an implementation agent reports completion; it must be checked against its acceptance criteria.
 
-### 4.2 Task template — proposed, not approved
+### 4.2 Task template — proposed, pending practical test
 
-The proposed minimum GitHub Issue structure is:
-- Objective
-- Scope
-- Acceptance Criteria
-- Dependencies
-- Next Action
+The revised minimum GitHub Issue description proposed in D-004 is:
+- **Objective** — one sentence stating the expected result and why it is needed.
+- **Acceptance Criteria** — a checklist of verifiable conditions, each with a way to check it.
+- **Out of Scope** — optional; explicitly state work that this Task will not cover.
 
-GitHub supplies the Issue ID. Status belongs in GitHub Projects rather than being duplicated in the Issue description. Owner / Agent can be managed through GitHub assignment or project fields.
+Do not duplicate Projects Status in the Issue description. Record Issue dependencies using GitHub Issue Relationships rather than duplicating them as free text, except for blockers that are not GitHub Issues. The session-end checkpoint belongs in comments under D-003, not in the static Issue template.
 
-The user has not explicitly approved this template. Do not treat it as final.
+D-004 remains Proposed until the user completes the agreed test of Project status automation. Do not mark it Approved before that test.
 
 ### 4.3 Overall workflow model — approved direction
 
@@ -109,6 +119,47 @@ The initial operating direction is:
 
 Definitions and exact decision criteria for each priority level still need to be designed.
 
+
+
+### 4.6 End-to-end workflow flow
+
+1. **Capture:** record incoming ideas, requests, issues, opportunities, and other work.
+2. **Clarify and classify:** understand the input, whether it needs action, and whether it belongs as an Initiative or a directly actionable Task.
+3. **Backlog:** retain work that is not selected or ready. A raw idea does not need a detailed implementation plan.
+4. **AI analysis and recommendation:** analyze value assumptions, dependencies, uncertainty, risks, and possible next steps. Recommend; do not autonomously commit the user to work.
+5. **Human decision:** the user selects, defers, or rejects the proposal.
+6. **Shaping:** for a selected Initiative, clarify the problem, intended outcome, first useful scope, effort appetite, assumptions, and significant risks.
+7. **Ready:** define executable Tasks sufficiently for implementation.
+8. **In Progress:** the user or an agent carries out the Task within granted permissions.
+9. **Review / Testing:** verify the result against its Acceptance Criteria.
+10. **Done:** mark complete only after the criteria are checked and met. If work cannot continue, record the blocker and checkpoint.
+
+This is a tailored workflow, not a full implementation of GTD, Shape Up, or Kanban.
+
+### 4.7 Human and AI responsibilities
+
+| Activity | AI responsibility | Human responsibility |
+|---|---|---|
+| Intake | Help capture, clarify, classify, and identify missing information | Correct classification when needed |
+| Analysis | Analyze the problem, dependencies, assumptions, risks, and alternatives | Evaluate material assumptions |
+| Selection | Recommend what to consider next and explain why | Decide what to select, defer, or reject |
+| Shaping | Draft scope, first useful slice, Acceptance Criteria, and risk list | Approve scope and commitment |
+| Execution | Perform assigned work within granted permissions | Supervise and resolve important trade-offs |
+| Review | Run checks and report evidence and failures | Decide consequential acceptance and release |
+
+AI recommendation is not authorization. Priority does not automatically trigger execution.
+
+### 4.8 Explicitly out of scope for the current workflow version
+
+- Autonomous AI selection or commitment to the next Initiative or Task.
+- Full Scrum or Shape Up implementations.
+- Numeric RICE scoring and complex prioritization algorithms.
+- Full agent orchestration design.
+- Action Gateway, policy engine, approval interface, and audit-log implementation.
+- Premature GitHub Projects automation.
+
+These may be revisited when practical evidence or a clear need exists.
+
 ## 5. Platform and operational source of truth
 
 GitHub is the selected central platform.
@@ -123,13 +174,14 @@ The exact Projects fields, views, labels, Initiative representation, and links b
 
 ## 6. Documentation and continuity
 
-Use these repository documents:
-- `WORKFLOW_CONTEXT.md`: current system state, accepted workflow, open questions, and next action.
-- `WORKFLOW_MODEL.md`: the current conceptual workflow and operating rules.
-- `DECISIONS.md`: append-only history of decisions and their rationale.
-- `README.md`: repository entry point.
+The repository has two core continuity documents and one entry point:
+- `WORKFLOW_CONTEXT.md`: goal, current state, confirmed constraints, accepted workflow, operating model, open questions, and active Issue / next work reference.
+- `DECISIONS.md`: decision records, rationale, alternatives actually discussed, consequences, review conditions, and status.
+- `README.md`: entry point and instructions for starting with the two core documents.
 
-At the start of a new session, read the context, model, and decision log. At the end, update the current state and append accepted decisions. Do not rely on chat history as the only record of an important decision.
+The former `WORKFLOW_MODEL.md` content is incorporated into this context document. Preserve its end-to-end flow, AI / human responsibility split, and explicit out-of-scope boundaries here. Do not recreate a separate model document unless a future decision establishes a distinct need.
+
+D-009 defines the repository as the durable continuity source and requires end-of-session updates. D-010 supplements it: when the user explicitly approves or rejects a material proposal, record that decision in `DECISIONS.md` immediately and update this context if the current state changes. Do not wait until session end to record a newly approved decision.
 
 ## 7. Agent architecture direction
 
@@ -155,12 +207,14 @@ The Action Gateway, risk schema, policy rules, authentication, approval interfac
 | Area | Status | Notes |
 |---|---|---|
 | Task lifecycle v1.0 | Approved | Six statuses and operating rule |
-| Task template v1.0 | Proposed | Five-part structure; not explicitly approved |
+| Task template v2.0 | Proposed | Objective + Acceptance Criteria; optional Out of Scope; approval pending practical Project automation test |
 | Human-driven next-task selection | Approved | AI recommends; user decides |
 | GTD / Shape Up / Kanban combined workflow | Approved direction | Adapted combination, not full framework implementations |
 | Initiative / Task separation | Approved concept | GitHub data model and linking remain open |
 | Priority High / Medium / Low | Approved initial direction | Definitions and criteria remain to be designed |
 | WIP limit of one main active Task | Trial direction | Review after practical use |
+| Two-document continuity system | Approved (D-005) | Context + Decisions; README is the entry point |
+| Immediate decision recording | Approved (D-010) | Record user-approved material decisions when approved; supplements D-009 |
 | GitHub Projects configuration | Not started | Fields, views, relationships, and automation remain open |
 | Agent orchestration | Not started | Do not select a framework yet |
 | IRSA implementation | Not started | Preserve baseline principles; implementation remains open |
@@ -168,7 +222,7 @@ The Action Gateway, risk schema, policy rules, authentication, approval interfac
 
 ## 9. Open questions
 
-1. Final approval or revision of the proposed Task Template.
+1. Complete the agreed GitHub Project automation test, then approve or revise D-004.
 2. How to represent an Initiative in GitHub (Issue, Project, or another lightweight record).
 3. How to link Initiatives to Tasks and display their progress.
 4. Which Initiative states and shaping fields are necessary.
@@ -195,3 +249,4 @@ Before any substantive workflow change, inspect the rationale in `DECISIONS.md` 
 |---|---|
 | 2027-01-01 | Initial context snapshot created from the project handoff and earlier decisions. |
 | 2027-01-01 | Added the approved GTD-inspired Intake, Shape Up-inspired Selection / Shaping, Kanban Execution, Human-driven decision model, and Initiative / Task separation. |
+| 2027-01-02 | Consolidated the conceptual model into this context document; recorded the two-document continuity system and immediate decision-recording rule. |
