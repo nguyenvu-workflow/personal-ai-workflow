@@ -2,7 +2,7 @@
 
 > **Document status:** Active decision record  
 > **Version:** 0.2  
-> **Last updated:** 2027-01-01  
+> **Last updated:** 2027-01-02  
 > **Maintenance rule:** Append new records. Do not silently edit history or erase superseded decisions.
 
 ## 1. Purpose and rules
@@ -18,6 +18,13 @@ A future conversation or AI agent must not assume that a proposal was accepted m
 - **Recorded baseline:** carried forward from the project handoff; preserve as context, but do not misrepresent it as a new approval.
 - **Rejected:** explicitly declined.
 - **Superseded:** replaced by a later decision. Keep the old record and link the replacement.
+
+Status transitions:
+- Proposed records may be revised while they remain Proposed.
+- Proposed may become Approved or Rejected after an explicit user decision.
+- Approved may become Superseded when a later Approved decision replaces it.
+- Recorded baseline remains distinct from Approved; confirm each baseline constraint before enforcing it. A baseline may become Superseded when replaced.
+- Approved, Rejected, Superseded, and Recorded baseline records are locked against substantive rewriting. Preserve their original content; record reconsideration or replacement with a new Decision ID and link the records.
 
 When changing an approved decision, add a new record that explains what changed, why, and which earlier record it supersedes.
 
@@ -103,57 +110,81 @@ Review if the lifecycle causes recurring ambiguity, hides important work states,
 
 ---
 
-## D-004 — Use a five-part minimum task template
+## D-004 — Use a minimal task template
 
-**Status:** Proposed — not approved  
-**Source:** Proposed in the conversation; user said they had no opinion  
-**Date:** 2027-01-01
+**Status:** Proposed — pending practical test  \
+**Source:** Revised proposal explicitly accepted for testing by the user; final approval is conditional on the agreed GitHub Project automation test  \
+**Date:** 2027-01-02
 
 ### Context
-Tasks need a consistent description so a person or agent can understand the expected result and the next step.
+Tasks need a concise description that lets a person or agent understand the intended result and verify completion. The workflow is operated by one person, so the template should not require fields that GitHub already manages or that become stale quickly.
 
 ### Proposal
-Use these sections in a GitHub Issue:
-- Objective
-- Scope
-- Acceptance Criteria
-- Dependencies
-- Next Action
+Use this minimum GitHub Issue description:
 
-GitHub supplies the issue ID. Status should be managed in GitHub Projects rather than duplicated in the Issue description.
+```markdown
+## Objective
+<!-- One sentence: the expected result and why it is needed -->
+
+## Acceptance Criteria
+- [ ] <!-- Verifiable condition, and how to check it -->
+
+## Out of Scope (optional)
+<!-- Explicitly state what this Task will not cover -->
+```
+
+- Objective and Acceptance Criteria are the required sections.
+- Out of Scope is optional.
+- Use GitHub Issue Relationships for Issue dependencies; record non-Issue blockers in a comment when necessary.
+- Do not duplicate Projects Status or the session-end checkpoint in the static Issue description.
+- Follow D-003 for session-end updates.
 
 ### Rationale
-The sections describe the goal, boundaries, completion test, prerequisites, and next concrete action without making every task description excessively large.
+A small template reduces administrative overhead. Verifiable Acceptance Criteria are the primary completion check. GitHub relationships avoid duplicating dependency data, while comments are better suited to changing session checkpoints.
 
 ### Alternatives considered
-No other task-template alternatives were explicitly evaluated in the conversation.
+The earlier five-part template (Objective, Scope, Acceptance Criteria, Dependencies, Next Action) was considered too repetitive or likely to become stale. No other alternatives are recorded.
 
-### Open point
-The user has not explicitly approved this template. Keep it Proposed until directly accepted or revised.
+### Review conditions
+Test the Project automation with a disposable Issue:
+1. Add the Issue to the Project.
+2. Close it with reason `not planned` and verify Project Status does not become Done.
+3. Set Project Status to Done and verify the Issue is automatically closed.
+Only after the test passes should this proposal be changed to Approved.
 
 ---
 
 ## D-005 — Establish a two-document continuity system
 
-**Status:** Proposed in the initial record; operational use adopted by D-009  
-**Source:** User identified cross-conversation context loss; assistant proposed the structure  
-**Date:** 2027-01-01
+**Status:** Approved  \
+**Source:** Explicit user confirmation in the conversation on 2027-01-02  \
+**Date:** 2027-01-02
 
 ### Context
-The workflow will be designed across many conversations. Relying on chat history alone risks losing current intent, progress, and decision rationale.
+The workflow is designed across many conversations. It needs a durable current-state record and a separate decision history, without maintaining overlapping model documents.
 
-### Initial proposal
-Maintain:
-- `WORKFLOW_CONTEXT.md` — current state, accepted workflow, open questions, and next action.
-- `DECISIONS.md` — append-only decision history and design rationale.
+### Decision
+Maintain two core documents:
+- `WORKFLOW_CONTEXT.md` — original goal, confirmed constraints, current system state, accepted workflow and operating model, open questions, and active Issue / next work reference.
+- `DECISIONS.md` — decision records, rationale, alternatives actually discussed, consequences, review conditions, and status.
 
-Use the repository README as an entry point. Keep GitHub Issues / Projects as the operational task system once configured.
+Use `README.md` as the repository entry point and specify the reading order. GitHub Issues / Projects remain the operational task system once configured.
+
+Incorporate the former `WORKFLOW_MODEL.md` content into `WORKFLOW_CONTEXT.md`, preserving:
+- The end-to-end workflow flow.
+- The division of responsibilities between AI and the human.
+- The explicit out-of-scope boundaries.
+
+After migration, delete `WORKFLOW_MODEL.md` and remove its links from README and Context.
 
 ### Rationale
-A current-state snapshot answers “where are we now?” while the decision log answers “why did we choose this?”
+The context document answers “where are we and how does the workflow operate now?” The decision log answers “what was decided, why, and with what consequences?” A separate model document would duplicate content without serving a distinct role.
 
 ### Consequences
-The two-file convention is now in operational use as recorded in D-009. Additional model documentation may be added when it serves a distinct purpose.
+- Read `WORKFLOW_CONTEXT.md` and `DECISIONS.md` at the start of a work session.
+- Keep README as a short entry point, not a third continuity record.
+- Do not recreate a separate model document unless a future approved decision establishes a distinct need.
+- Keep the two core documents concise and avoid transcripts.
 
 ---
 
@@ -255,3 +286,28 @@ Handoff text should focus on conversation-specific continuity, user interaction 
 
 ### Review conditions
 Review if the repository ceases to be accessible or no longer provides a reliable record.
+
+
+---
+
+## D-010 — Record material decisions immediately upon user approval
+
+**Status:** Approved  
+**Source:** Explicit user confirmation in the conversation on 2027-01-02  
+**Date:** 2027-01-02
+
+### Context
+D-009 establishes the repository as the durable continuity source and requires end-of-session updates. Waiting until session end to record a newly approved decision risks losing or misclassifying the decision if the session is interrupted.
+
+### Decision
+When the user explicitly approves or rejects a material proposal, record the decision in `DECISIONS.md` immediately. Update `WORKFLOW_CONTEXT.md` at the same time if the decision changes the current workflow, status, constraints, or open questions.
+
+This rule supplements D-009; it does not replace its end-of-session continuity update.
+
+### Rationale
+The decision log should reflect the user's actual approval point, not the time when the conversation happens to end.
+
+### Consequences
+- Do not wait until session end to record a newly approved or rejected material decision.
+- Do not infer approval from silence, lack of objection, or PR merge alone.
+- Use the repository's normal branch-and-PR review process for documentation changes.
