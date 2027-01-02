@@ -156,8 +156,8 @@ Only after the test passes should this proposal be changed to Approved.
 
 ## D-005 — Establish a two-document continuity system
 
-**Status:** Approved  \
-**Source:** Explicit user confirmation in the conversation on 2027-01-02  \
+**Status:** Approved  
+**Source:** Explicit user confirmation in the conversation on 2027-01-02  
 **Date:** 2027-01-02
 
 ### Context
