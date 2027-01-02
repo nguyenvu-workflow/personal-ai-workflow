@@ -40,11 +40,14 @@ The project baseline is:
 
 These are project baselines, not quantitative claims about which product category is most profitable.
 
-### Inherited baseline constraints — confirmation required
-
-The following constraints were carried forward from the project handoff. They are recorded baselines, not automatically approved decisions. Confirm them before treating them as enforceable project rules:
+### Confirmed constraint — D-011
 
 - Do not use company-owned source code, PDKs, netlists, design data, or confidential documents in personal projects or AI-agent context.
+
+### Other inherited baseline constraints — confirmation required
+
+The following constraints were carried forward from the project handoff. They remain recorded baselines and are not approved rules until individually confirmed:
+
 - Do not describe educational EDA-inspired utilities as production-accurate EDA tools unless properly validated.
 - Prefer least privilege, explicit scopes, reviewable changes, and controlled spending.
 - Do not add agents, frameworks, or automation without a practical need.
@@ -186,7 +189,7 @@ These operational controls are proposed and are not yet confirmed as configured.
 - For duplicates, close with reason `duplicate`, identify the original Issue, and archive the Project item manually if automatic archiving does not do so.
 - If a Task Issue is reopened, set its Project Status to Ready or In Progress manually according to its actual state.
 
-Dependency and readiness rules:
+Dependency rules:
 - An Issue `blocked by` relationship records a dependency; it does not by itself mean the Task Status is Blocked.
 - Blocked means no useful in-scope work can continue. Record non-Issue causes in a comment.
 - A closed blocker is not necessarily resolved; inspect its outcome and closing reason before unblocking dependent work.
