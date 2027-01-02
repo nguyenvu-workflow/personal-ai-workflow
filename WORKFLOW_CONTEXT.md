@@ -11,7 +11,8 @@ At the beginning of a new work session:
 1. Inspect the latest commit on `main` and the current repository state.
 2. Read this file and the complete `DECISIONS.md`.
 3. Inspect the relevant decision records before proposing a material change.
-4. If repository access is unavailable, do not infer current state from chat history or memory. Ask for repository access or the latest files.
+4. Check open GitHub Issues and Pull Requests, including their head branches and commits, to identify active work that has not yet reached `main`.
+5. If repository access is unavailable, do not infer current state from chat history or memory. Ask for repository access or the latest files.
 
 At the end of a work session:
 1. Update the current status and operational checkpoint.
@@ -171,13 +172,13 @@ Intended responsibilities:
 - GitHub Projects: operational status and useful task / initiative views, once configured.
 - GitHub Actions: CI and automation when needed.
 
-The exact Projects fields, views, labels, Initiative representation, and links between Initiative and Task are not yet configured or approved.
+Project #1 has a limited set of lifecycle automation controls configured and validated as described in §5.1 and D-012. This is only a partial configuration: the complete Task lifecycle mapping, Initiative representation, Initiative–Task relationships, and operational views are not yet configured or approved.
 
 
 
-### 5.1 GitHub Projects lifecycle controls — validated on 2027-01-02
+### 5.1 Limited GitHub Projects configuration — partially configured and validated on 2027-01-02
 
-The following controls were confirmed for Project #1 and passed the disposable-Issue validation recorded in D-012. This validates the tested configuration only; recheck the settings and rerun the procedure if the Project, repository settings, or GitHub automation behavior changes:
+The following limited controls were confirmed for Project #1 and passed the disposable-Issue validation recorded in D-012. This does not mean the GitHub Projects data model or Task lifecycle is fully configured. The test used `Todo` only as a temporary non-Done value to test automation; `Todo` is not one of the six approved D-003 Task statuses and must not be treated as an approved lifecycle value. The mapping of the six approved statuses to Project #1, Initiative representation and links, and operational views remain unconfigured or unverified. Recheck the settings and rerun the procedure if the Project, repository settings, or GitHub automation behavior changes:
 
 - GitHub Projects Status is intended to be the sole authoritative Task lifecycle status. Keep Issue status synchronization off. Native Issue statuses may be unavailable unless the account has access to GitHub's preview.
 - Disable the Project workflow **Item closed** so closing an Issue does not independently set its Project Status to Done.
@@ -238,7 +239,7 @@ The Action Gateway, risk schema, policy rules, authentication, approval interfac
 | Company-data separation constraint | Approved (D-011) | No company-owned source code or confidential design data in personal projects or AI-agent context | 
 | Project lifecycle automation | Approved (D-012) | Required settings confirmed and disposable-Issue Tests A/B passed; rerun if configuration or platform behavior changes |
 | Immediate decision recording | Approved (D-010) | Record user-approved material decisions when approved; supplements D-009 |
-| GitHub Projects configuration | Not started | Fields, views, relationships, and automation remain open |
+| GitHub Projects configuration | Partially configured | A limited set of Project #1 lifecycle automation controls was validated under D-012; complete Task lifecycle mapping, Initiative data model, links, and views remain open |
 | Agent orchestration | Not started | Do not select a framework yet |
 | IRSA implementation | Not started | Preserve baseline principles; implementation remains open |
 | First product | Not decided | No specific product selected |
@@ -274,3 +275,4 @@ Before any substantive workflow change, inspect the rationale in `DECISIONS.md` 
 | 2027-01-01 | Added the approved GTD-inspired Intake, Shape Up-inspired Selection / Shaping, Kanban Execution, Human-driven decision model, and Initiative / Task separation. |
 | 2027-01-02 | Consolidated the conceptual model into this context document; recorded the two-document continuity system, immediate decision-recording rule, and confirmed company-data separation constraint. |
 | 2027-01-02 | Recorded the reproducible GitHub Projects lifecycle validation for D-012; Tests A and B passed on Project #1 using disposable Issue #4. |
+| 2027-01-02 | Clarified that GitHub Projects is only partially configured, documented the Todo test-value distinction, and added open-PR inspection to session startup. |
