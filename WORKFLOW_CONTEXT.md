@@ -172,6 +172,28 @@ Intended responsibilities:
 
 The exact Projects fields, views, labels, Initiative representation, and links between Initiative and Task are not yet configured or approved.
 
+
+
+### 5.1 Proposed GitHub Projects lifecycle controls — pending configuration and test
+
+These operational controls are proposed and are not yet confirmed as configured:
+
+- GitHub Projects Status is intended to be the sole authoritative Task lifecycle status. Keep Issue status synchronization off. Native Issue statuses may be unavailable unless the account has access to GitHub's preview.
+- Disable the Project workflow **Item closed** so closing an Issue does not independently set its Project Status to Done.
+- Enable **Auto-close issue** when the Project Status becomes Done.
+- Disable the repository setting **Automatically close issues with merged linked pull requests**.
+- Do not use closing keywords such as `close #N`, `closes #N`, `fix #N`, `fixes #N`, `resolve #N`, or `resolves #N` in PR descriptions or commit messages. Use a non-closing reference such as `Refs #N`.
+- The Project workflow **Pull request merged** changes the status of the PR item in the Project; it does not set the linked Issue's Task status. Disabling it is only relevant if PR items are tracked in the Project, not a safeguard for the Task Issue.
+- When a Task is cancelled or superseded, close it with reason `not planned`, comment the reason and replacement reference if applicable, then archive the Project item.
+- For duplicates, close with reason `duplicate`, identify the original Issue, and archive the Project item manually if automatic archiving does not do so.
+- If a Task Issue is reopened, set its Project Status to Ready or In Progress manually according to its actual state.
+
+Dependency and readiness rules:
+- An Issue `blocked by` relationship records a dependency; it does not by itself mean the Task Status is Blocked.
+- Blocked means no useful in-scope work can continue. Record non-Issue causes in a comment.
+- A closed blocker is not necessarily resolved; inspect its outcome and closing reason before unblocking dependent work.
+- Ready means Objective and Acceptance Criteria are clear enough to start and verify, work boundaries are understood, and no unresolved blocker prevents the available work from starting.
+
 ## 6. Documentation and continuity
 
 The repository has two core continuity documents and one entry point:
