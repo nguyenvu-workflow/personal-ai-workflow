@@ -119,8 +119,6 @@ The initial operating direction is:
 
 Definitions and exact decision criteria for each priority level still need to be designed.
 
-
-
 ### 4.6 End-to-end workflow flow
 
 1. **Capture:** record incoming ideas, requests, issues, opportunities, and other work.
