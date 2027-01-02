@@ -2,7 +2,7 @@
 
 > **Document status:** Active working context  
 > **Version:** 0.2  
-> **Last updated:** 2027-01-01  
+> **Last updated:** 2027-01-02  
 > **Purpose:** Preserve the current system state and design intent across separate conversations and AI models.
 
 ## 1. How to use this document
@@ -83,7 +83,7 @@ The revised minimum GitHub Issue description proposed in D-004 is:
 
 Do not duplicate Projects Status in the Issue description. Record Issue dependencies using GitHub Issue Relationships rather than duplicating them as free text, except for blockers that are not GitHub Issues. The session-end checkpoint belongs in comments under D-003, not in the static Issue template.
 
-D-004 remains Proposed until the user completes the agreed test of Project status automation. Do not mark it Approved before that test.
+D-004 concerns the Task description template only. Project status automation is a separate configuration and validation concern; do not make template approval depend on an automation test.
 
 ### 4.3 Overall workflow model — approved direction
 
@@ -103,7 +103,7 @@ Manage two distinct levels:
 
 An Initiative may produce multiple Tasks after it is selected and shaped. Do not automatically turn every new idea into a set of implementation Issues.
 
-The approved task lifecycle applies to executable Tasks. Initiative states, GitHub representation, and the exact relationship between Initiatives and Tasks have not yet been designed.
+The approved task lifecycle applies to executable Tasks. Initiative states, GitHub representation, and the exact relationship between Initiatives and Tasks have not yet been designed. Do not assume an Initiative must be represented as a GitHub Project, or that every Task must be a sub-issue. Those are implementation choices still to be evaluated.
 
 Use the term **Initiative** for the planning entity to avoid confusion with the GitHub Projects product feature.
 
@@ -172,16 +172,16 @@ The exact Projects fields, views, labels, Initiative representation, and links b
 
 
 
-### 5.1 Proposed GitHub Projects lifecycle controls — pending configuration and test
+### 5.1 GitHub Projects lifecycle controls — pending configuration and test
 
-These operational controls are proposed and are not yet confirmed as configured:
+These operational controls are proposed and are not yet confirmed as configured. The validation plan is tracked separately from the Task description template in D-012:
 
 - GitHub Projects Status is intended to be the sole authoritative Task lifecycle status. Keep Issue status synchronization off. Native Issue statuses may be unavailable unless the account has access to GitHub's preview.
 - Disable the Project workflow **Item closed** so closing an Issue does not independently set its Project Status to Done.
 - Enable **Auto-close issue** when the Project Status becomes Done.
-- Disable the repository setting **Automatically close issues with merged linked pull requests**.
+- Disable the repository setting **Auto-close issues with merged linked pull requests**.
 - Do not use closing keywords such as `close #N`, `closes #N`, `fix #N`, `fixes #N`, `resolve #N`, or `resolves #N` in PR descriptions or commit messages. Use a non-closing reference such as `Refs #N`.
-- The Project workflow **Pull request merged** changes the status of the PR item in the Project; it does not set the linked Issue's Task status. Disabling it is only relevant if PR items are tracked in the Project, not a safeguard for the Task Issue.
+- The Project workflow **Pull request merged** changes the status of the PR item itself when that PR is in the Project; it does not set the linked Issue's Task status. Disable it only if that automatic PR-item status change is unwanted. It is not a Task Issue safeguard.
 - When a Task is cancelled or superseded, close it with reason `not planned`, comment the reason and replacement reference if applicable, then archive the Project item.
 - For duplicates, close with reason `duplicate`, identify the original Issue, and archive the Project item manually if automatic archiving does not do so.
 - If a Task Issue is reopened, set its Project Status to Ready or In Progress manually according to its actual state.
@@ -190,8 +190,6 @@ Dependency and readiness rules:
 - An Issue `blocked by` relationship records a dependency; it does not by itself mean the Task Status is Blocked.
 - Blocked means no useful in-scope work can continue. Record non-Issue causes in a comment.
 - A closed blocker is not necessarily resolved; inspect its outcome and closing reason before unblocking dependent work.
-- Ready means Objective and Acceptance Criteria are clear enough to start and verify, work boundaries are understood, and no unresolved blocker prevents the available work from starting.
-
 ## 6. Documentation and continuity
 
 The repository has two core continuity documents and one entry point:
@@ -227,13 +225,15 @@ The Action Gateway, risk schema, policy rules, authentication, approval interfac
 | Area | Status | Notes |
 |---|---|---|
 | Task lifecycle v1.0 | Approved | Six statuses and operating rule |
-| Task template v2.0 | Proposed | Objective + Acceptance Criteria; optional Out of Scope; approval pending practical Project automation test |
+| Task template v2.0 | Proposed | Objective + Acceptance Criteria; optional Out of Scope; Project automation test tracked separately in D-012 |
 | Human-driven next-task selection | Approved | AI recommends; user decides |
 | GTD / Shape Up / Kanban combined workflow | Approved direction | Adapted combination, not full framework implementations |
 | Initiative / Task separation | Approved concept | GitHub data model and linking remain open |
 | Priority High / Medium / Low | Approved initial direction | Definitions and criteria remain to be designed |
 | WIP limit of one main active Task | Trial direction | Review after practical use |
 | Two-document continuity system | Approved (D-005) | Context + Decisions; README is the entry point |
+| Company-data separation constraint | Approved (D-011) | No company-owned source code or confidential design data in personal projects or AI-agent context | 
+| Project lifecycle automation validation | Proposed (D-012) | Test with required settings before relying on automation |
 | Immediate decision recording | Approved (D-010) | Record user-approved material decisions when approved; supplements D-009 |
 | GitHub Projects configuration | Not started | Fields, views, relationships, and automation remain open |
 | Agent orchestration | Not started | Do not select a framework yet |
@@ -269,4 +269,4 @@ Before any substantive workflow change, inspect the rationale in `DECISIONS.md` 
 |---|---|
 | 2027-01-01 | Initial context snapshot created from the project handoff and earlier decisions. |
 | 2027-01-01 | Added the approved GTD-inspired Intake, Shape Up-inspired Selection / Shaping, Kanban Execution, Human-driven decision model, and Initiative / Task separation. |
-| 2027-01-02 | Consolidated the conceptual model into this context document; recorded the two-document continuity system and immediate decision-recording rule. |
+| 2027-01-02 | Consolidated the conceptual model into this context document; recorded the two-document continuity system, immediate decision-recording rule, and confirmed company-data separation constraint. |
