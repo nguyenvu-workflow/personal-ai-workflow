@@ -112,8 +112,8 @@ Review if the lifecycle causes recurring ambiguity, hides important work states,
 
 ## D-004 — Use a minimal task template
 
-**Status:** Proposed — pending practical test  \
-**Source:** Revised proposal explicitly accepted for testing by the user; final approval is conditional on the agreed GitHub Project automation test  \
+**Status:** Proposed — pending practical test  
+**Source:** Revised proposal explicitly accepted for testing by the user; final approval is conditional on the agreed GitHub Project automation test  
 **Date:** 2027-01-02
 
 ### Context
