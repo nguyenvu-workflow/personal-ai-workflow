@@ -21,7 +21,7 @@ A future conversation or AI agent must not assume that a proposal was accepted m
 
 Status transitions:
 - Proposed records may be revised while they remain Proposed.
-- Proposed may become Approved or Rejected after an explicit user decision.
+- Proposed may become Approved, Rejected, or Superseded after an explicit user decision.
 - Approved may become Superseded when a later Approved decision replaces it.
 - Recorded baseline remains distinct from Approved; confirm each baseline constraint before enforcing it. A baseline may become Superseded when replaced.
 - Approved, Rejected, Superseded, and Recorded baseline records are locked against substantive rewriting. Preserve their original content; record reconsideration or replacement with a new Decision ID and link the records.
@@ -112,8 +112,8 @@ Review if the lifecycle causes recurring ambiguity, hides important work states,
 
 ## D-004 — Use a minimal task template
 
-**Status:** Proposed — pending practical test  
-**Source:** Revised proposal explicitly accepted for testing by the user; final approval is conditional on the agreed GitHub Project automation test  
+**Status:** Proposed  
+**Source:** Revised proposal discussed with the user; final status not yet explicitly confirmed after separating the automation test  
 **Date:** 2027-01-02
 
 ### Context
@@ -133,7 +133,7 @@ Use this minimum GitHub Issue description:
 <!-- Explicitly state what this Task will not cover -->
 ```
 
-- Objective and Acceptance Criteria are the required sections.
+- Objective and Acceptance Criteria are required.
 - Out of Scope is optional.
 - Use GitHub Issue Relationships for Issue dependencies; record non-Issue blockers in a comment when necessary.
 - Do not duplicate Projects Status or the session-end checkpoint in the static Issue description.
@@ -143,14 +143,10 @@ Use this minimum GitHub Issue description:
 A small template reduces administrative overhead. Verifiable Acceptance Criteria are the primary completion check. GitHub relationships avoid duplicating dependency data, while comments are better suited to changing session checkpoints.
 
 ### Alternatives considered
-The earlier five-part template (Objective, Scope, Acceptance Criteria, Dependencies, Next Action) was considered too repetitive or likely to become stale. No other alternatives are recorded.
+The earlier five-part template (Objective, Scope, Acceptance Criteria, Dependencies, Next Action) was considered too repetitive or likely to become stale.
 
 ### Review conditions
-Test the Project automation with a disposable Issue:
-1. Add the Issue to the Project.
-2. Close it with reason `not planned` and verify Project Status does not become Done.
-3. Set Project Status to Done and verify the Issue is automatically closed.
-Only after the test passes should this proposal be changed to Approved.
+Review the template after using it on real Tasks to determine whether Objective and Acceptance Criteria are sufficient and whether optional Out of Scope is useful. Project automation validation is tracked separately in D-012.
 
 ---
 
@@ -311,3 +307,62 @@ The decision log should reflect the user's actual approval point, not the time w
 - Do not wait until session end to record a newly approved or rejected material decision.
 - Do not infer approval from silence, lack of objection, or PR merge alone.
 - Use the repository's normal branch-and-PR review process for documentation changes.
+
+
+---
+
+## D-011 — Keep company-owned and confidential engineering data out of personal projects
+
+**Status:** Approved  
+**Source:** Explicit user confirmation in the conversation on 2027-01-02  
+**Date:** 2027-01-02
+
+### Context
+The user works in the semiconductor industry. Personal AI-assisted projects and their agents must remain separated from company-owned intellectual property and confidential engineering information.
+
+### Decision
+Do not use company-owned source code, PDKs, netlists, design data, or confidential documents in personal projects or in any AI-agent context used for those projects.
+
+This restriction applies whether the data is copied directly, uploaded as an attachment, placed in a repository, or supplied to an agent through another context path.
+
+### Rationale
+This preserves separation between personal work and company-owned or confidential material.
+
+### Consequences
+- Keep personal project repositories, files, prompts, and agent contexts free of the prohibited company material.
+- Do not treat this restriction as permission to use anonymized or transformed company data; obtain appropriate authorization before using any material derived from company information.
+- This decision confirms only the company-data separation constraint. Other inherited baseline constraints remain unconfirmed unless separately approved.
+
+
+---
+
+## D-012 — Validate GitHub Projects Task lifecycle automation separately from the Task template
+
+**Status:** Proposed  
+**Source:** User review of PR #3 on 2027-01-02 identified that the earlier D-004 test mixed template design with Project automation validation  
+**Date:** 2027-01-02
+
+### Context
+The earlier D-004 review condition tested Project automation rather than the quality of the Task description template. The test also depends on specific Project and repository settings; with defaults, closing an Issue as `not planned` may trigger an unwanted status change.
+
+### Proposal
+Before relying on GitHub Projects as the authoritative Task lifecycle, verify the following settings:
+
+1. Project–Issue status synchronization is off.
+2. The Project workflow `Item closed` is off.
+3. The Project workflow `Auto-close issue` is on for the Project Status value `Done`.
+4. The repository setting `Auto-close issues with merged linked pull requests` is off.
+
+Then use a disposable Issue added to the Project:
+- Close it with reason `not planned`; verify the Project Status does not become `Done`.
+- Set the Project Status to `Done`; verify the Issue is automatically closed as completed.
+
+The `Pull request merged` Project workflow affects the PR item itself when that PR is in the Project, not the linked Task Issue. Its setting should be chosen according to whether automatic PR-item status changes are wanted.
+
+Do not use Issue-closing keywords such as `close #N`, `closes #N`, `fix #N`, `fixes #N`, `resolve #N`, or `resolves #N` in PR descriptions or commit messages for a Task that has not passed its Acceptance Criteria. Use non-closing references such as `Refs #N`.
+
+### Rationale
+Separating the automation test from D-004 prevents a Task template decision from depending on unrelated Project configuration. Explicit preconditions make the test meaningful and reproducible.
+
+### Review conditions
+Approve this proposal only after the settings are available, the disposable Issue test passes, and the observed behavior is recorded.
