@@ -338,31 +338,63 @@ This preserves separation between personal work and company-owned or confidentia
 
 ## D-012 — Validate GitHub Projects Task lifecycle automation separately from the Task template
 
-**Status:** Proposed  
-**Source:** User review of PR #3 on 2027-01-02 identified that the earlier D-004 test mixed template design with Project automation validation  
+**Status:** Approved  
+**Source:** User explicitly approved recording and adopting D-012 after the required preconditions were confirmed and both disposable-Issue tests passed on 2027-01-02  
 **Date:** 2027-01-02
 
 ### Context
-The earlier D-004 review condition tested Project automation rather than the quality of the Task description template. The test also depends on specific Project and repository settings; with defaults, closing an Issue as `not planned` may trigger an unwanted status change.
+The earlier D-004 review condition tested Project automation rather than the quality of the Task description template. The automation also depends on specific Project and repository settings; with defaults, closing an Issue as `not planned` may trigger an unwanted status change.
 
-### Proposal
-Before relying on GitHub Projects as the authoritative Task lifecycle, verify the following settings:
+### Decision
+For the tested GitHub Project configuration, use GitHub Projects Status as the authoritative Task lifecycle field and apply these safeguards:
 
 1. Project–Issue status synchronization is off.
 2. The Project workflow `Item closed` is off.
 3. The Project workflow `Auto-close issue` is on for the Project Status value `Done`.
 4. The repository setting `Auto-close issues with merged linked pull requests` is off.
+5. Validate the behavior with a disposable Issue before relying on the configuration.
 
-Then use a disposable Issue added to the Project:
-- Close it with reason `not planned`; verify the Project Status does not become `Done`.
-- Set the Project Status to `Done`; verify the Issue is automatically closed as completed.
-
-The `Pull request merged` Project workflow affects the PR item itself when that PR is in the Project, not the linked Task Issue. Its setting should be chosen according to whether automatic PR-item status changes are wanted.
+The `Pull request merged` Project workflow affects the PR item itself when that PR is in the Project, not the linked Task Issue. Its setting should be chosen according to whether automatic PR-item status changes are wanted; it is not a safeguard for the Task Issue lifecycle.
 
 Do not use Issue-closing keywords such as `close #N`, `closes #N`, `fix #N`, `fixes #N`, `resolve #N`, or `resolves #N` in PR descriptions or commit messages for a Task that has not passed its Acceptance Criteria. Use non-closing references such as `Refs #N`.
 
+### Reproducible validation procedure
+For a future rerun, create a fresh disposable Issue and add it to the target Project. Recheck all four settings above rather than assuming they have not changed.
+
+**Test A — close as not planned**
+1. Set the disposable Issue's Project Status to `Todo` or another non-Done value.
+2. Record the visible Project Status before closing (preferably with a screenshot).
+3. Close the Issue using GitHub's close action and select reason `not planned`; do not use a PR merge or closing keyword.
+4. Verify the Issue is closed with `state_reason: not_planned`.
+5. Refresh the Project view and verify its Status remains the exact non-Done value recorded in step 2.
+
+Expected: closing the Issue as not planned does not set Project Status to Done.
+
+**Test B — set Project Status to Done**
+1. Reopen the same disposable Issue and verify its Issue state is Open.
+2. Change its Project Status to `Done`.
+3. Do not manually close the Issue.
+4. Wait for automation, then refresh/re-fetch the Issue.
+5. Verify `state: closed` and `state_reason: completed`.
+
+Expected: changing Project Status to Done automatically closes the Issue as completed.
+
+**Evidence to retain**
+- Project screenshots or equivalent UI records showing the Project Status before and after each action.
+- GitHub Issue state and `state_reason` after each close operation.
+- Available timestamps for close/reopen transitions.
+- If Project v2 field-change history cannot be retrieved through the available API, explicitly distinguish user/UI observations from independently verified Issue API fields. The Issue events endpoint may not expose before/after Project Status values.
+- Keep PR descriptions and commit messages free of Issue-closing keywords during the test; use `Refs #N` for non-closing references.
+
+### Validation record — 2027-01-02
+Tested on Project #1 using disposable Issue #4:
+- Preconditions 1–4 were explicitly confirmed by the user; Issue #4 was added to Project #1.
+- **Test A: PASS.** The user confirmed Project Status was `Todo` before closing and remained `Todo` after closing as not planned. The GitHub Issue record independently showed `state: closed`, `state_reason: not_planned`, `closed_at: 2027-01-02T03:34:34Z`.
+- **Test B: PASS.** Issue #4 was reopened (reopen operation verified at `2027-01-02T03:38:46Z`). The user changed Project Status to `Done` and did not manually close the Issue. The GitHub Issue record then showed `state: closed`, `state_reason: completed`, `closed_at: 2027-01-02T03:39:42Z`.
+- Evidence limitation: Project Status values and the manual Status change were confirmed by the user from the Project UI; Issue state/reason were independently checked through the GitHub Issue record. The available connector could not retrieve Project v2 field-change history, and no screenshots were attached to the test record.
+
 ### Rationale
-Separating the automation test from D-004 prevents a Task template decision from depending on unrelated Project configuration. Explicit preconditions make the test meaningful and reproducible.
+Separating the automation test from D-004 prevents a Task template decision from depending on unrelated Project configuration. Explicit preconditions and a repeatable procedure make the test meaningful and allow later revalidation.
 
 ### Review conditions
-Approve this proposal only after the settings are available, the disposable Issue test passes, and the observed behavior is recorded.
+Re-run this procedure if any relevant Project/repository setting changes, the Project is recreated, or GitHub changes the behavior. Treat the result as validation of the tested configuration, not a guarantee that GitHub automation will never change.
