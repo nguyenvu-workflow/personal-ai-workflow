@@ -398,3 +398,40 @@ Separating the automation test from D-004 prevents a Task template decision from
 
 ### Review conditions
 Re-run this procedure if any relevant Project/repository setting changes, the Project is recreated, or GitHub changes the behavior. Treat the result as validation of the tested configuration, not a guarantee that GitHub automation will never change.
+
+---
+
+## D-013 — Require explicit authorization for repository writes
+
+**Status:** Proposed — awaiting explicit user approval  
+**Source:** Proposed in the conversation on 2027-01-02; the user authorized the specific edits to PR #3, not blanket repository-write authority  
+**Date:** 2027-01-02
+
+### Context
+
+An AI connector may technically expose repository write operations. Technical capability must not be interpreted as user authorization, and authorization for one bounded change must not be generalized to unrelated writes or future sessions.
+
+### Proposal
+
+Apply the following operating rules to AI work in this repository:
+
+1. Read-only inspection may be performed within the repository access already granted.
+2. Before writing or mutating repository content or state, the AI must obtain explicit user authorization that identifies the intended scope. This includes editing files, creating or updating branches, commits, Issues, comments, labels, and Pull Requests.
+3. Do not push commits directly to main.
+4. Do not merge Pull Requests. The user retains the merge decision and performs the merge.
+5. Authorization to make a specified change on a PR branch does not authorize merging the PR, changing main, changing repository visibility or settings, changing access permissions, or modifying secrets and deployment configuration. Those actions require separate explicit authorization.
+
+### Rationale
+
+The repository is the durable source of project state. Requiring explicit, bounded authorization for writes preserves human control and prevents connector capabilities or prior approvals from being treated as general permission.
+
+### Consequences and limitations
+
+- A user-approved action should be limited to the named repository, target branch or item, and requested change.
+- If the scope expands materially or an unexpected side effect is required, stop and ask again.
+- These are operating rules for AI behavior; recording them does not technically prevent a GitHub user, token, app, or other integration with sufficient permissions from writing to the repository.
+- Branch protection can provide an additional technical safeguard when available and configured, but it does not replace explicit authorization.
+
+### Review conditions
+
+Review after the workflow has been used for several real repository changes, or if repository permissions, GitHub plan features, or the connected tools change.
