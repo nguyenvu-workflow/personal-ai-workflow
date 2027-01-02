@@ -175,9 +175,9 @@ The exact Projects fields, views, labels, Initiative representation, and links b
 
 
 
-### 5.1 GitHub Projects lifecycle controls — pending configuration and test
+### 5.1 GitHub Projects lifecycle controls — validated on 2027-01-02
 
-These operational controls are proposed and are not yet confirmed as configured. The validation plan is tracked separately from the Task description template in D-012:
+The following controls were confirmed for Project #1 and passed the disposable-Issue validation recorded in D-012. This validates the tested configuration only; recheck the settings and rerun the procedure if the Project, repository settings, or GitHub automation behavior changes:
 
 - GitHub Projects Status is intended to be the sole authoritative Task lifecycle status. Keep Issue status synchronization off. Native Issue statuses may be unavailable unless the account has access to GitHub's preview.
 - Disable the Project workflow **Item closed** so closing an Issue does not independently set its Project Status to Done.
@@ -236,7 +236,7 @@ The Action Gateway, risk schema, policy rules, authentication, approval interfac
 | WIP limit of one main active Task | Trial direction | Review after practical use |
 | Two-document continuity system | Approved (D-005) | Context + Decisions; README is the entry point |
 | Company-data separation constraint | Approved (D-011) | No company-owned source code or confidential design data in personal projects or AI-agent context | 
-| Project lifecycle automation validation | Proposed (D-012) | Test with required settings before relying on automation |
+| Project lifecycle automation | Approved (D-012) | Required settings confirmed and disposable-Issue Tests A/B passed; rerun if configuration or platform behavior changes |
 | Immediate decision recording | Approved (D-010) | Record user-approved material decisions when approved; supplements D-009 |
 | GitHub Projects configuration | Not started | Fields, views, relationships, and automation remain open |
 | Agent orchestration | Not started | Do not select a framework yet |
@@ -245,7 +245,7 @@ The Action Gateway, risk schema, policy rules, authentication, approval interfac
 
 ## 9. Open questions
 
-1. Complete the agreed GitHub Project automation test, then approve or revise D-004.
+1. Review whether the proposed Task description template in D-004 should be approved or revised; this decision is independent of the completed D-012 automation test.
 2. How to represent an Initiative in GitHub (Issue, Project, or another lightweight record).
 3. How to link Initiatives to Tasks and display their progress.
 4. Which Initiative states and shaping fields are necessary.
@@ -273,3 +273,4 @@ Before any substantive workflow change, inspect the rationale in `DECISIONS.md` 
 | 2027-01-01 | Initial context snapshot created from the project handoff and earlier decisions. |
 | 2027-01-01 | Added the approved GTD-inspired Intake, Shape Up-inspired Selection / Shaping, Kanban Execution, Human-driven decision model, and Initiative / Task separation. |
 | 2027-01-02 | Consolidated the conceptual model into this context document; recorded the two-document continuity system, immediate decision-recording rule, and confirmed company-data separation constraint. |
+| 2027-01-02 | Recorded the reproducible GitHub Projects lifecycle validation for D-012; Tests A and B passed on Project #1 using disposable Issue #4. |
